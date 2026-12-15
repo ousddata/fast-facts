@@ -872,7 +872,7 @@ p span.is-stale, dt span.is-stale { outline-width: 1.5px; outline-offset: 1px; }
       <h2>After school, over the summer, and at school-based health centers.</h2>
       <p class="note"><span data-v="community.cbos"></span> community-based organizations run after-school programs, and OUSD hosted <span data-v="community.sports"></span> free elementary sporting events across <span data-v="community.saturdays"></span> Saturdays. <span data-v="community.summerPrograms"></span> summer learning programs ran at <span data-v="community.summerSchools"></span> schools with <span data-v="community.partners"></span> partner organizations.</p>
       <dl class="stats">
-        <div class="stat"><dt>after-school programs, serving <span data-v="community.afterSchoolServed" data-f="raw"></span> students</dt><dd class="hot count" data-v="community.afterSchool"></dd></div>
+        <div class="stat"><dt>after-school programs, serving <span data-v="community.afterSchoolServed"></span> students</dt><dd class="hot count" data-v="community.afterSchool"></dd></div>
         <div class="stat"><dt>students in PreK–Adult Ed. summer programs</dt><dd class="hot count" data-v="community.summer"></dd></div>
         <div class="stat"><dt>school-based health centers <span class="year">2025–26</span></dt><dd class="hot count" data-v="community.healthCenters"></dd></div>
         <div class="stat"><dt>health center visits, from <span data-v="community.clients"></span> clients</dt><dd class="count" data-v="community.visits"></dd></div>
@@ -1124,9 +1124,9 @@ const DATA = {
   supports: { frl: 82.0, suspension: 3.1, suspensionAAM: 9.5, foster: 158, homeless: 2289 },
   ece: { prek: 957, sped: 213, schoolAge: 26, sites: 31, teachers: 102 },
   adult: { served: 1997, programs: 11 },
-  community: { afterSchool: 84, afterSchoolServed: "20,000+", cbos: 11, sports: 83, saturdays: 20, summer: 9058, summerPrograms: 71, summerSchools: 49, partners: 22, healthCenters: 16, clients: 10651, visits: 40361, costTeams: 76, costReferrals: 6439 },
+  community: { afterSchool: 84, afterSchoolServed: 20137, cbos: 11, sports: 83, saturdays: 20, summer: 9058, summerPrograms: 71, summerSchools: 49, partners: 22, healthCenters: 16, clients: 10651, visits: 40361, costTeams: 76, costReferrals: 6439 },
   post: {
-    grad: 76.4, ag: 48.7, pathway: 92.1, college: 57.5, collegeN: 1249, collegeOf: 2174,
+    grad: 76.4, ag: 48.7, pathway: 92.1, college: 57.4, collegeN: 1249, collegeOf: 2174, collegeNot: 42.5,
     cohort: [ { label: "Graduated", v: 76.4, c: "--mint" }, { label: "Special ed. certificate", v: 1.0, c: "--blue" }, { label: "Still enrolled", v: 8.2, c: "--gold" }, { label: "Dropped out", v: 13.7, c: "--orange" }, { label: "Transferred", v: 0.6, c: "--grey" } ],
     collegeSplit: [ { label: "4-year college", v: 33.6, c: "--blue" }, { label: "2-year college", v: 23.8, c: "--mint" } ]
   },
@@ -1317,7 +1317,7 @@ function stack(id, legendId, parts) {
 }
 stack('cohort', 'cohortlegend', DATA.post.cohort);
 stack('college', 'collegelegend', DATA.post.collegeSplit);
-(function () { const rest = 100 - DATA.post.collegeSplit.reduce((a, p) => a + p.v, 0); document.getElementById('collegelegend').append(el('span', { style: '--c:var(--line)' }, `<i style="outline:1px solid var(--grey);outline-offset:-1px"></i>${T('Did not enroll within one year')} <b>${rest.toFixed(1)}%</b>`)); })();
+(function () { const rest = DATA.post.collegeNot != null ? DATA.post.collegeNot : 100 - DATA.post.collegeSplit.reduce((a, p) => a + p.v, 0); document.getElementById('collegelegend').append(el('span', { style: '--c:var(--line)' }, `<i style="outline:1px solid var(--grey);outline-offset:-1px"></i>${T('Did not enroll within one year')} <b>${rest.toFixed(1)}%</b>`)); })();
 
 /* Staff ethnicity: one section per staff group, each compared with students */
 (function () {
